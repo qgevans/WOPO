@@ -231,7 +231,7 @@ void CHANNEL__RECV(char *cobol_buffer, char *state)
   }
   if(recv_buf_pos < RECV_BUF_SIZE - 1) {
     ssize_t received = recv(sockfd, recv_buf + recv_buf_pos, RECV_BUF_SIZE - recv_buf_pos, 0);
-    if(received != -1) {
+    if(received > 0) {
       recv_buf_pos += received;
       goto get_buffered;
     }
