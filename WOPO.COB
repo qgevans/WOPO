@@ -223,6 +223,12 @@
                   INTO MSG-BODY OF OUTPUT-BUFFER
                   WITH POINTER PTR(1).
            PERFORM SEND-LINE.
+           MOVE SPACES TO MSG-BODY OF OUTPUT-BUFFER.
+           STRING "MODE " DELIMITED BY SIZE,
+                  NICK OF WOPO DELIMITED BY SPACES,
+                  " +B$NUL$"
+                  INTO MSG-BODY OF OUTPUT-BUFFER.
+           PERFORM SEND-LINE.
            OPEN INPUT CHANNELS.
            PERFORM AUTOJOIN-CHANNELS UNTIL DONE.
            CLOSE CHANNELS.
